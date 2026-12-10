@@ -1,0 +1,28 @@
+---
+import type { Dictionary } from '../i18n/types';
+import type { ReleaseAssets } from '../lib/releases';
+
+interface Props {
+  dict: Dictionary;
+  release: ReleaseAssets;
+}
+
+const { dict, release } = Astro.props;
+const downloadUrl = release.macArmDmg ?? release.releasesPage;
+---
+
+<section class="section-padding fin" id="download">
+  <div class="site-container">
+    <h2>{dict.finalCta.title}</h2>
+    <p class="note text-[17px] my-[18px] mb-[30px]">{dict.finalCta.subtitle}</p>
+    <div class="cta-row">
+      <a class="btn btn--primary" href={downloadUrl}>{dict.finalCta.downloadMac}</a>
+      <a
+        class="btn"
+        href={release.releasesPage}
+        target="_blank"
+        rel="noopener">{dict.finalCta.allReleases}</a
+      >
+    </div>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LandingPage from '../../components/LandingPage.astro';
+import { getDictionary } from '../../i18n';
+import { fetchLatestRelease } from '../../lib/releases';
+
+const dict = getDictionary('zh');
+const release = await fetchLatestRelease();
+---
+
+<BaseLayout dict={dict} locale="zh" release={release}>
+  <LandingPage dict={dict} locale="zh" release={release} />
+</BaseLayout>

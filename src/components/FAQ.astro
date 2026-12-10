@@ -1,0 +1,25 @@
+---
+import type { Dictionary } from '../i18n/types';
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section id="faq" class="section-padding faq">
+  <div class="site-container max-w-[860px]">
+    <div class="section-head">
+      <h2>{dict.faq.title}</h2>
+    </div>
+    {
+      dict.faq.items.map((item, i) => (
+        <details open={i === 0}>
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

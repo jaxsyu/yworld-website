@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import type { Dictionary, Locale } from '../i18n/types';
+import { localeHtmlLang, localePath } from '../i18n';
+import {
+  buildFaqPageSchema,
+  buildSoftwareApplicationSchema,
+} from '../lib/schema';
+import type { ReleaseAssets } from '../lib/releases';
+import { ClientRouter } from 'astro:transitions';
+import { clientNavScript, themeInlineScript } from '../scripts/theme-inline';
+
+interface Props {
+  dict: Dictionary;
+  locale: Locale;
+  release: ReleaseAssets;
+}
+
+const { dict, locale, release } = Astro.props;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://yworld.example';
+const canonical = new URL(localePath[locale], site).href;
+const altEn = new URL(localePath.en, site).href;
+const altZh = new URL(localePath.zh, site).href;
+const htmlLang = localeHtmlLang[locale];
+const otherLocale = locale === 'en' ? 'zh' : 'en';
+const prefetchLocalePath = localePath[otherLocale];
+
+const faqJson = JSON.stringify(buildFaqPageSchema(dict.faq.items));
+const appJson = JSON.stringify(
+  buildSoftwareApplicationSchema(release, locale),
+);
+---
+
+<!doctype html>
+<html lang={htmlLang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>{dict.meta.title}</title>
+    <meta name="description" content={dict.meta.description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content={dict.meta.themeColorLight} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={altEn} />
+    <link rel="alternate" hreflang="zh" href={altZh} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={dict.meta.title} />
+    <meta property="og:description" content={dict.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="prefetch" href={prefetchLocalePath} as="document" />
+    <ClientRouter />
+    <script is:inline set:html={themeInlineScript} />
+    <script type="application/ld+json" set:html={appJson} />
+    <script type="application/ld+json" set:html={faqJson} />
+  </head>
+  <body>
+    <slot />
+    <script is:inline set:html={clientNavScript} />
+  </body>
+</html>

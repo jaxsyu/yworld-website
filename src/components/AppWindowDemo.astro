@@ -1,0 +1,101 @@
+---
+import type { Dictionary } from '../i18n/types';
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+
+function renderParagraph(segments: string[]) {
+  return segments.map((seg) => {
+    if (seg === '__highlight__') return { type: 'mark' as const, text: 'highlight' };
+    if (seg === '__underline__') return { type: 'u' as const, text: 'underline' };
+    if (seg.startsWith('**') && seg.endsWith('**'))
+      return { type: 'code' as const, text: seg.slice(2, -2) };
+    return { type: 'text' as const, text: seg };
+  });
+}
+---
+
+<div class="win" role="region" aria-label={dict.hero.windowAria} id="app-window-demo">
+  <div class="bar">
+    <b></b><b></b><b></b>
+    <div class="tabs" role="tablist">
+      {
+        dict.appWindow.tabs.map((tab, i) => (
+          <button type="button" role="tab" aria-selected={i === 0} data-t={i}>
+            {tab.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  {
+    dict.appWindow.tabs.map((tab, i) => (
+      <div class:list={['pane', { on: i === 0 }]} data-p={i}>
+        {tab.pdfMode ? (
+          <div class="side">
+            <div class="seg">
+              <span>{dict.appWindow.pdfSegOutline}</span>
+              <span class="on">{dict.appWindow.pdfSegThumbnails}</span>
+            </div>
+            <div class="th">
+              <div class="tp">
+                <s />
+                <s />
+                <s />
+                <s />
+              </div>
+              <small>1</small>
+            </div>
+            <div class="th">
+              <div class="tp">
+                <s />
+                <s />
+                <s />
+              </div>
+              <small>2</small>
+            </div>
+          </div>
+        ) : (
+          <div class="side">
+            <b>{tab.outlineTitle}</b>
+            {tab.outlineLines.map((line) => (
+              <span class="block whitespace-pre">{line}</span>
+            ))}
+          </div>
+        )}
+        <div>
+          {tab.pdfMode && (
+            <div class="tb">
+              {dict.appWindow.pdfToolbar.map((icon, idx) => (
+                <>
+                  <span class:list={{ on: idx === 4 }}>
+                    {icon === 'U' ? <u>U</u> : icon}
+                  </span>
+                  {(idx === 3 || idx === 9) && <i />}
+                </>
+              ))}
+            </div>
+          )}
+          <div class="page">
+            <h4>{tab.pageTitle}</h4>
+            {tab.pageParagraphs.map((segments) => (
+              <p>
+                {renderParagraph(segments).map((part) => {
+                  if (part.type === 'code') return <code>{part.text}</code>;
+                  if (part.type === 'mark') return <mark>{part.text}</mark>;
+                  if (part.type === 'u') return <u>{part.text}</u>;
+                  return part.text;
+                })}
+              </p>
+            ))}
+            {tab.id === 'md' && <p>☑ Book flights &nbsp; ☐ Pack camera</p>}
+            {tab.pdfNote && <span class="note-pin">{tab.pdfNote}</span>}
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</div>

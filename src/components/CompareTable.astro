@@ -1,0 +1,42 @@
+---
+import type { Dictionary } from '../i18n/types';
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section class="section-padding">
+  <div class="site-container">
+    <div class="section-head">
+      <h2>{dict.compare.title}</h2>
+      <p>{dict.compare.subtitle}</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>{dict.compare.colEmpty}</th>
+            <th>{dict.compare.colYworld}</th>
+            <th>{dict.compare.colMarkdown}</th>
+            <th>{dict.compare.colOffice}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            dict.compare.rows.map((row) => (
+              <tr>
+                <td>{row.label}</td>
+                <td>{row.yworld}</td>
+                <td>{row.markdownOnly}</td>
+                <td>{row.office}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

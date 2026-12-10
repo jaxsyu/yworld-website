@@ -1,0 +1,38 @@
+---
+import type { Dictionary } from '../i18n/types';
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section id="safety" class="section-padding">
+  <div class="site-container">
+    <div class="section-head">
+      <h2>{dict.safety.title}</h2>
+      <p>{dict.safety.subtitle}</p>
+    </div>
+    <div class="flow">
+      {
+        dict.safety.steps.map((step) => (
+          <div>
+            <strong>{step.title}</strong>
+            <span>{step.description}</span>
+          </div>
+        ))
+      }
+    </div>
+    <div class="g2 mt-[18px]">
+      {
+        dict.safety.cards.map((card) => (
+          <div class="card">
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+import type { Dictionary } from '../i18n/types';
+import type { ReleaseAssets } from '../lib/releases';
+import AppWindowDemo from './AppWindowDemo.astro';
+
+interface Props {
+  dict: Dictionary;
+  release: ReleaseAssets;
+}
+
+const { dict, release } = Astro.props;
+const downloadUrl = release.macArmDmg ?? release.releasesPage;
+---
+
+<div class="site-container hero">
+  <span class="pill">{dict.hero.pill}</span>
+  <h1>{dict.hero.title}</h1>
+  <p class="hero-sub">{dict.hero.subtitle}</p>
+  <div class="cta-row">
+    <a class="btn btn--primary" href={downloadUrl}>{dict.hero.downloadBeta}</a>
+    <a class="btn" href="#formats">{dict.hero.seeFormats}</a>
+  </div>
+  <p class="note">{dict.hero.note}</p>
+  <AppWindowDemo dict={dict} />
+</div>

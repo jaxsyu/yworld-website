@@ -1,0 +1,22 @@
+---
+import type { Dictionary } from '../i18n/types';
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line py-9 text-sm text-muted">
+  <div class="site-container flex flex-wrap justify-between gap-4 gap-y-4">
+    <span>© {year} Yworld</span>
+    <span>{dict.footer.tagline}</span>
+    <span>
+      <a href="https://github.com/jaxsyu/y-world/releases" target="_blank" rel="noopener">
+        {dict.footer.githubReleases}
+      </a>
+    </span>
+  </div>
+</footer>

@@ -1,0 +1,30 @@
+---
+import type { Dictionary } from '../i18n/types';
+import type { ReleaseAssets } from '../lib/releases';
+
+interface Props {
+  dict: Dictionary;
+  release: ReleaseAssets;
+}
+
+const { dict, release } = Astro.props;
+const note =
+  release.body.trim().split('\n')[0]?.slice(0, 200) || dict.changelog.fallbackNote;
+---
+
+<section id="changelog" class="section-padding">
+  <div class="site-container max-w-[860px]">
+    <div class="section-head">
+      <h2>{dict.changelog.title}</h2>
+    </div>
+    <div class="card">
+      <span class="tag">{dict.changelog.currentTag}</span>
+      <h3>
+        <a href={release.htmlUrl} target="_blank" rel="noopener">
+          {release.name}
+        </a>
+      </h3>
+      <p>{note}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+---
+import type { Dictionary, Locale } from '../i18n/types';
+import type { ReleaseAssets } from '../lib/releases';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import FormatCards from './FormatCards.astro';
+import SafetyFlow from './SafetyFlow.astro';
+import FeatureGrid from './FeatureGrid.astro';
+import CompareTable from './CompareTable.astro';
+import Changelog from './Changelog.astro';
+import FAQ from './FAQ.astro';
+import FinalCTA from './FinalCTA.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  dict: Dictionary;
+  locale: Locale;
+  release: ReleaseAssets;
+}
+
+const { dict, locale, release } = Astro.props;
+---
+
+<Header dict={dict} locale={locale} />
+<main id="top">
+  <Hero dict={dict} release={release} />
+  <FormatCards dict={dict} />
+  <SafetyFlow dict={dict} />
+  <FeatureGrid dict={dict} />
+  <CompareTable dict={dict} />
+  <Changelog dict={dict} release={release} />
+  <FAQ dict={dict} />
+  <FinalCTA dict={dict} release={release} />
+</main>
+<Footer dict={dict} />
