@@ -67,4 +67,4 @@
 
 ## 原型文件
 
-根目录 `yworld-landing.html` 为初始单文件原型，仅作对照，不参与构建。
+初始单文件原型 `yworld-landing.html` 仅建议在本地保留对照，已列入 `.gitignore`，不纳入版本库。

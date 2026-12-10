@@ -48,7 +48,7 @@ docs/
 - **i18n**：中英分路由静态生成；改文案请只编辑 `src/i18n/en.ts` 与 `zh.ts`。
 - **语言切换**：View Transitions + 预取另一语言页，同站内接近即时切换（详见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)）。
 
-原型单页 `yworld-landing.html` 保留作对照，不参与构建。
+初始 HTML 原型仅保留在本地（`yworld-landing.html` 已加入 `.gitignore`），不参与构建。
 
 ## 部署
 
