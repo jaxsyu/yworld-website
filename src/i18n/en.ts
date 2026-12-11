@@ -258,7 +258,25 @@ export const en = {
   changelog: {
     title: 'Changelog',
     currentTag: 'Current',
-    fallbackNote: 'Public beta. New versions are in progress.',
+    entries: [
+      {
+        title: 'Yworld 0.2.1-beta',
+        date: 'December 11, 2026',
+        htmlUrl:
+          'https://github.com/jaxsyu/y-world/releases/tag/v0.2.1-beta',
+        note:
+          'Workspace shell refresh: 40px top bar, collapsible file sidebar, and multi-file header. Settings split into General, Shortcuts and About; centered Markdown format bar and PDF toolbar.',
+        isCurrent: true,
+      },
+      {
+        title: 'Yworld 0.2.0-beta.1',
+        date: 'December 10, 2026',
+        htmlUrl:
+          'https://github.com/jaxsyu/y-world/releases/tag/v0.2.0-beta.1',
+        note:
+          'First public beta for macOS Apple Silicon (unsigned). No automatic updates yet; use right-click → Open if Gatekeeper blocks the app.',
+      },
+    ],
   },
   faq: {
     title: 'Frequently asked questions',

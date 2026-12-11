@@ -215,7 +215,25 @@ export const zh = {
   changelog: {
     title: '更新日志',
     currentTag: '当前版本',
-    fallbackNote: '公开 Beta 版。新版本迭代中。',
+    entries: [
+      {
+        title: 'Yworld 0.2.1-beta',
+        date: '2026年12月11日',
+        htmlUrl:
+          'https://github.com/jaxsyu/y-world/releases/tag/v0.2.1-beta',
+        note:
+          '工作区界面更新：40px 顶栏、可折叠文件侧栏、多文件页头。设置分为通用、快捷键与关于；Markdown 格式栏与 PDF 工具栏居中。',
+        isCurrent: true,
+      },
+      {
+        title: 'Yworld 0.2.0-beta.1',
+        date: '2026年12月10日',
+        htmlUrl:
+          'https://github.com/jaxsyu/y-world/releases/tag/v0.2.0-beta.1',
+        note:
+          '首个 macOS Apple Silicon 公开测试版（未签名），暂无自动更新；若被 Gatekeeper 拦截，请右键「打开」或在隐私与安全性中允许。',
+      },
+    ],
   },
   faq: {
     title: '常见问题',

@@ -13,17 +13,43 @@ export interface ReleaseAssets {
 }
 
 const FALLBACK: ReleaseAssets = {
-  version: '0.2.0-beta.1',
-  tag: 'v0.2.0-beta.1',
-  name: 'Yworld 0.2.0-beta.1',
-  htmlUrl: 'https://github.com/jaxsyu/y-world/releases/tag/v0.2.0-beta.1',
-  publishedAt: '',
+  version: '0.2.1-beta',
+  tag: 'v0.2.1-beta',
+  name: 'Yworld 0.2.1-beta',
+  htmlUrl: 'https://github.com/jaxsyu/y-world/releases/tag/v0.2.1-beta',
+  publishedAt: '2026-12-11T13:42:32Z',
   body: '',
   macArmDmg:
-    'https://github.com/jaxsyu/y-world/releases/download/v0.2.0-beta.1/Yworld_0.2.0-beta.1_aarch64.dmg',
+    'https://github.com/jaxsyu/y-world/releases/download/v0.2.1-beta/Yworld_0.2.1-beta_aarch64.dmg',
   windowsX64: null,
   releasesPage: 'https://github.com/jaxsyu/y-world/releases',
 };
+
+type GhRelease = {
+  tag_name: string;
+  name: string;
+  html_url: string;
+  published_at: string;
+  body: string;
+  assets: { name: string; browser_download_url: string }[];
+};
+
+function mapGitHubRelease(data: GhRelease): ReleaseAssets {
+  const tag = data.tag_name;
+  const version = tag.replace(/^v/, '');
+
+  return {
+    version,
+    tag,
+    name: data.name || `Yworld ${version}`,
+    htmlUrl: data.html_url,
+    publishedAt: data.published_at,
+    body: data.body ?? '',
+    macArmDmg: pickMacArm(data.assets ?? []),
+    windowsX64: pickWindows(data.assets ?? []),
+    releasesPage: FALLBACK.releasesPage,
+  };
+}
 
 function pickMacArm(assets: { name: string; browser_download_url: string }[]) {
   return (
@@ -59,34 +85,26 @@ export async function fetchLatestRelease(): Promise<ReleaseAssets> {
   if (token) headers.Authorization = `Bearer ${token}`;
 
   try {
-    const res = await fetch(
+    let res = await fetch(
       `https://api.github.com/repos/${REPO}/releases/latest`,
       { headers },
     );
+
+    if (res.status === 404) {
+      res = await fetch(
+        `https://api.github.com/repos/${REPO}/releases?per_page=1`,
+        { headers },
+      );
+      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+      const list = (await res.json()) as GhRelease[];
+      const newest = list[0];
+      if (!newest) throw new Error('No releases');
+      return mapGitHubRelease(newest);
+    }
+
     if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-    const data = (await res.json()) as {
-      tag_name: string;
-      name: string;
-      html_url: string;
-      published_at: string;
-      body: string;
-      assets: { name: string; browser_download_url: string }[];
-    };
-
-    const tag = data.tag_name;
-    const version = tag.replace(/^v/, '');
-
-    return {
-      version,
-      tag,
-      name: data.name || `Yworld ${version}`,
-      htmlUrl: data.html_url,
-      publishedAt: data.published_at,
-      body: data.body ?? '',
-      macArmDmg: pickMacArm(data.assets ?? []),
-      windowsX64: pickWindows(data.assets ?? []),
-      releasesPage: FALLBACK.releasesPage,
-    };
+    const data = (await res.json()) as GhRelease;
+    return mapGitHubRelease(data);
   } catch {
     return { ...FALLBACK };
   }

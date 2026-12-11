@@ -28,6 +28,14 @@ export interface CompareRow {
   office: string;
 }
 
+export interface ChangelogEntry {
+  title: string;
+  date: string;
+  htmlUrl: string;
+  note: string;
+  isCurrent?: boolean;
+}
+
 export interface AppWindowTab {
   id: string;
   label: string;
@@ -105,7 +113,7 @@ export interface Dictionary {
   changelog: {
     title: string;
     currentTag: string;
-    fallbackNote: string;
+    entries: ChangelogEntry[];
   };
   faq: {
     title: string;

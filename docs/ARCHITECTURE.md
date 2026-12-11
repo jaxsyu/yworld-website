@@ -29,7 +29,7 @@
 
 - 请求 `GET /repos/jaxsyu/y-world/releases/latest`
 - 解析 macOS ARM `.dmg`、Windows x64 `.msi`/`.exe`
-- API 失败时使用兜底版本 `0.2.0-beta.1`
+- `releases/latest` 404 时（例如仅有 prerelease）改拉 `releases?per_page=1`；仍失败则兜底 `0.2.1-beta`
 
 用于 Hero/底部 CTA 下载链接、Changelog、`SoftwareApplication` JSON-LD。
 
@@ -43,7 +43,7 @@
 | `SafetyFlow` | 五步安全流程 + 两张说明卡 |
 | `FeatureGrid` | 功能网格 |
 | `CompareTable` | 对比表 |
-| `Changelog` | 当前 Release |
+| `Changelog` | 中英维护的版本条目（含发布日期）；下载链仍来自 Release |
 | `FAQ` | 手风琴；数据同源生成 `FAQPage` schema（`src/lib/schema.ts`） |
 | `FinalCTA` / `Footer` | 下载区与页脚 |
 
