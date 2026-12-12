@@ -13,14 +13,14 @@ export interface ReleaseAssets {
 }
 
 const FALLBACK: ReleaseAssets = {
-  version: '0.2.1-beta',
-  tag: 'v0.2.1-beta',
-  name: 'Yworld 0.2.1-beta',
-  htmlUrl: 'https://github.com/jaxsyu/y-world/releases/tag/v0.2.1-beta',
-  publishedAt: '2026-12-11T13:42:32Z',
+  version: '0.2.2-beta',
+  tag: 'v0.2.2-beta',
+  name: 'Yworld 0.2.2-beta',
+  htmlUrl: 'https://github.com/jaxsyu/y-world/releases/tag/v0.2.2-beta',
+  publishedAt: '2026-12-12T20:12:50Z',
   body: '',
   macArmDmg:
-    'https://github.com/jaxsyu/y-world/releases/download/v0.2.1-beta/Yworld_0.2.1-beta_aarch64.dmg',
+    'https://github.com/jaxsyu/y-world/releases/download/v0.2.2-beta/Yworld_0.2.2-beta_aarch64.dmg',
   windowsX64: null,
   releasesPage: 'https://github.com/jaxsyu/y-world/releases',
 };

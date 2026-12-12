@@ -217,13 +217,21 @@ export const zh = {
     currentTag: '当前版本',
     entries: [
       {
+        title: 'Yworld 0.2.2-beta',
+        date: '2026年12月13日',
+        htmlUrl:
+          'https://github.com/jaxsyu/y-world/releases/tag/v0.2.2-beta',
+        note:
+          'Markdown：Milkdown Crepe 7.25 与 preserveSource，本地/网络图片与粘贴入 assets；白名单 HTML 预览、Mermaid 代码块与脚注悬停。编辑器主题跟随应用；关闭未保存会询问，恢复快照仅保留异常退出场景。',
+        isCurrent: true,
+      },
+      {
         title: 'Yworld 0.2.1-beta',
         date: '2026年12月11日',
         htmlUrl:
           'https://github.com/jaxsyu/y-world/releases/tag/v0.2.1-beta',
         note:
           '工作区界面更新：40px 顶栏、可折叠文件侧栏、多文件页头。设置分为通用、快捷键与关于；Markdown 格式栏与 PDF 工具栏居中。',
-        isCurrent: true,
       },
       {
         title: 'Yworld 0.2.0-beta.1',

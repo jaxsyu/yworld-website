@@ -260,13 +260,21 @@ export const en = {
     currentTag: 'Current',
     entries: [
       {
+        title: 'Yworld 0.2.2-beta',
+        date: 'December 13, 2026',
+        htmlUrl:
+          'https://github.com/jaxsyu/y-world/releases/tag/v0.2.2-beta',
+        note:
+          'Markdown: Milkdown Crepe 7.25 with preserveSource, asset images, and paste-to-assets; allowlisted HTML preview, Mermaid blocks, and footnote tooltips. Editor themes follow the app; unsaved-close prompts and crash-only recovery snapshots.',
+        isCurrent: true,
+      },
+      {
         title: 'Yworld 0.2.1-beta',
         date: 'December 11, 2026',
         htmlUrl:
           'https://github.com/jaxsyu/y-world/releases/tag/v0.2.1-beta',
         note:
           'Workspace shell refresh: 40px top bar, collapsible file sidebar, and multi-file header. Settings split into General, Shortcuts and About; centered Markdown format bar and PDF toolbar.',
-        isCurrent: true,
       },
       {
         title: 'Yworld 0.2.0-beta.1',

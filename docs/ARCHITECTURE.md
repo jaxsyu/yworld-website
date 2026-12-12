@@ -29,7 +29,7 @@
 
 - 请求 `GET /repos/jaxsyu/y-world/releases/latest`
 - 解析 macOS ARM `.dmg`、Windows x64 `.msi`/`.exe`
-- `releases/latest` 404 时（例如仅有 prerelease）改拉 `releases?per_page=1`；仍失败则兜底 `0.2.1-beta`
+- `releases/latest` 404 时（例如仅有 prerelease）改拉 `releases?per_page=1`；仍失败则兜底 `0.2.2-beta`
 
 用于 Hero/底部 CTA 下载链接、Changelog、`SoftwareApplication` JSON-LD。
 
