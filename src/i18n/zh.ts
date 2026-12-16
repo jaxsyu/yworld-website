@@ -217,13 +217,21 @@ export const zh = {
     currentTag: '当前版本',
     entries: [
       {
+        title: 'Yworld 0.2.3-beta',
+        date: '2026年12月16日',
+        htmlUrl:
+          'https://github.com/jaxsyu/y-world/releases/tag/v0.2.3-beta',
+        note:
+          'Apple Silicon，最低 macOS 15。访达打开 Markdown / PDF 默认只读预览；Markdown 预览含大纲、Mermaid 与公式；PDF 预览与批注保存修复；默认应用与 Dock 快捷操作；退出前提示未保存修改。',
+        isCurrent: true,
+      },
+      {
         title: 'Yworld 0.2.2-beta',
         date: '2026年12月13日',
         htmlUrl:
           'https://github.com/jaxsyu/y-world/releases/tag/v0.2.2-beta',
         note:
           'Markdown：Milkdown Crepe 7.25 与 preserveSource，本地/网络图片与粘贴入 assets；白名单 HTML 预览、Mermaid 代码块与脚注悬停。编辑器主题跟随应用；关闭未保存会询问，恢复快照仅保留异常退出场景。',
-        isCurrent: true,
       },
       {
         title: 'Yworld 0.2.1-beta',

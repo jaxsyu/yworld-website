@@ -260,13 +260,21 @@ export const en = {
     currentTag: 'Current',
     entries: [
       {
+        title: 'Yworld 0.2.3-beta',
+        date: 'December 16, 2026',
+        htmlUrl:
+          'https://github.com/jaxsyu/y-world/releases/tag/v0.2.3-beta',
+        note:
+          'macOS 15+ on Apple Silicon. Finder opens Markdown and PDF in read-only preview by default; Markdown preview with outline, Mermaid and math; PDF preview and annotation save fixes; default-app and Dock shortcuts; prompts for unsaved changes before quit.',
+        isCurrent: true,
+      },
+      {
         title: 'Yworld 0.2.2-beta',
         date: 'December 13, 2026',
         htmlUrl:
           'https://github.com/jaxsyu/y-world/releases/tag/v0.2.2-beta',
         note:
           'Markdown: Milkdown Crepe 7.25 with preserveSource, asset images, and paste-to-assets; allowlisted HTML preview, Mermaid blocks, and footnote tooltips. Editor themes follow the app; unsaved-close prompts and crash-only recovery snapshots.',
-        isCurrent: true,
       },
       {
         title: 'Yworld 0.2.1-beta',
